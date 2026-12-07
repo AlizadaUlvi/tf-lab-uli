@@ -1,0 +1,16 @@
+version: 0.2
+
+env:
+  variables:
+    TF_VERSION: "1.16.1"
+
+phases:
+  install:
+    commands:
+      - curl -sSLo terraform.zip https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip
+      - unzip -o terraform.zip terraform -d /usr/local/bin
+  build:
+    commands:
+      - terraform init -input=false
+      - terraform apply -input=false -auto-approve tfplan
+      - terraform output
