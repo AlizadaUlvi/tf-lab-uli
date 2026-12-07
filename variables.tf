@@ -7,7 +7,7 @@ variable "region" {
 variable "project_name" {
   description = "Resource name prefix"
   type        = string
-  default     = "tf-lab-adiniz"
+  default     = "tf-state-uli-2026"
 }
 
 variable "vpc_cidr" {
