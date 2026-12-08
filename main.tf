@@ -12,8 +12,9 @@ provider "aws" {
   region = var.region
   default_tags {
     tags = {
-      Project   = var.project_name
-      ManagedBy = "Terraform"
+      Project     = var.project_name
+      ManagedBy   = "Terraform"
+      Environment = "lab"
     }
   }
 }
@@ -42,6 +43,14 @@ resource "aws_security_group" "main" {
     description = "HTTPS from inside the VPC"
     from_port   = 443
     to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = [var.allowed_cidr]
+  }
+
+  ingress {
+    description = "HTTP from inside the VPC"
+    from_port   = 80
+    to_port     = 80
     protocol    = "tcp"
     cidr_blocks = [var.allowed_cidr]
   }
