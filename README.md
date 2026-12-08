@@ -1,2 +1,2 @@
 # tf-lab-uli
-Automatic trigger test
+Lab 5: Automatic trigger test
